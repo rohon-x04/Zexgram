@@ -1,0 +1,33 @@
+#  Zexgram - Telegram MTProto API Client Library for Python
+#
+#  This file is part of Zexgram.
+#
+#  Zexgram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Zexgram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Zexgram. If not, see <https://www.gnu.org/licenses/>.
+
+from enum import auto
+
+from .auto_name import AutoName
+
+
+class PaymentFormType(AutoName):
+    """Describes type of payment form."""
+
+    REGULAR = auto()
+    "The payment form is for a regular payment"
+
+    STARS = auto()
+    "The payment form is for a payment in Telegram Stars"
+
+    STAR_SUBSCRIPTION = auto()
+    "The payment form is for a payment in Telegram Stars for subscription"

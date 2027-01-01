@@ -1,0 +1,42 @@
+#  Zexgram - Telegram MTProto API Client Library for Python
+#
+#  This file is part of Zexgram.
+#
+#  Zexgram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Zexgram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Zexgram. If not, see <https://www.gnu.org/licenses/>.
+
+from __future__ import annotations as _annotations
+
+import pyrogram
+from pyrogram import raw
+
+
+class SetNewsfeedInterestCategories:
+    async def set_newsfeed_interest_categories(
+        self: pyrogram.Client,
+        category_ids: list[int],
+    ) -> bool:
+        """Replace the current user's interest categories for newsfeed recommendations.
+
+        .. include:: /_includes/usable-by/users.rst
+
+        Parameters:
+            category_ids (List of ``int``):
+                Identifiers of the categories to select.
+
+        Returns:
+            ``bool``: True on success.
+        """
+        return await self.invoke(
+            raw.functions.feed.SetInterestCategories(category_ids=category_ids)
+        )

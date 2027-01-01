@@ -1,0 +1,51 @@
+#  Zexgram - Telegram MTProto API Client Library for Python
+#
+#  This file is part of Zexgram.
+#
+#  Zexgram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Zexgram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Zexgram. If not, see <https://www.gnu.org/licenses/>.
+
+from __future__ import annotations as _annotations
+
+import pyrogram
+from pyrogram import raw, types
+
+
+class GetRecommendedNewsfeed:
+    async def get_recommended_newsfeed(
+        self: pyrogram.Client,
+        limit: int = 100,
+        refresh: bool = False,
+    ) -> types.NewsfeedRecommendations:
+        """Get recommended channel posts for the newsfeed.
+
+        Telegram controls availability and may require Telegram Premium.
+
+        .. include:: /_includes/usable-by/users.rst
+
+        Parameters:
+            limit (``int``, *optional*):
+                Maximum number of posts to fetch, between 1 and 200.
+
+            refresh (``bool``, *optional*):
+                Pass True when the user explicitly requests a refresh.
+
+        Returns:
+            :obj:`~pyrogram.types.NewsfeedRecommendations`: The recommended posts.
+        """
+        r = await self.invoke(raw.functions.feed.GetForYou(limit=limit, refresh=refresh))
+
+        users = {i.id: i for i in r.users}
+        chats = {i.id: i for i in r.chats}
+
+        return await types.NewsfeedRecommendations._parse(self, r, users, chats)

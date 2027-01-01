@@ -1,0 +1,39 @@
+#  Zexgram - Telegram MTProto API Client Library for Python
+#
+#  This file is part of Zexgram.
+#
+#  Zexgram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Zexgram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Zexgram. If not, see <https://www.gnu.org/licenses/>.
+
+from __future__ import annotations as _annotations
+
+from ..object import Object
+
+
+class WebAppInfo(Object):
+    """Contains information about a `Web App <https://core.telegram.org/bots/webapps>`_.
+
+    Parameters:
+        url (``str``):
+            An HTTPS URL of a Web App to be opened with additional data as specified in
+            `Initializing Web Apps <https://core.telegram.org/bots/webapps#initializing-web-apps>`_.
+    """
+
+    def __init__(
+        self,
+        *,
+        url: str,
+    ):
+        super().__init__()
+
+        self.url = url
