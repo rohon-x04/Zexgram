@@ -1,8 +1,5 @@
 #  Zexgram - Telegram MTProto API Client Library for Python
 #
-#  Copyright (C) 2017-present Dan <https://github.com/delivrance>
-#  Copyright (C) 2024-present KurimuzonAkuma <https://github.com/KurimuzonAkuma>
-#
 #  This file is part of Zexgram.
 #
 #  Zexgram is free software: you can redistribute it and/or modify
@@ -72,7 +69,6 @@ class PlaceGiftAuctionBid:
                 await app.place_gift_auction_bid(
                     gift_id=12345,
                     star_count=250,
-                    user_id="@KurimuzonAkuma",
                     text=types.FormattedText(
                         text="Here's a gift for you!"
                     )

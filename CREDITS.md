@@ -3,7 +3,6 @@
 **Zexgram** is a fork and derivative work based on **[Kurigram](https://github.com)** (originally forked from [Pyrogram](https://github.com)).
 
 ## Upstream Projects
-* **Kurigram** — Created and maintained by [KurimuzonAkuma](https://github.com) and contributors.
 * **Pyrogram** — Originally created by [Dan](https://github.com) and contributors.
 
 ## License

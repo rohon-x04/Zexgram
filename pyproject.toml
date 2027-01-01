@@ -12,7 +12,6 @@ readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "rohon_x04" }]
 maintainers = [
-    { name = "KurimuzonAkuma" },
     { name = "Danipulok", email = "danipulok@gmail.com" },
 ]
 classifiers = [
